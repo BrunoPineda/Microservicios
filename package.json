@@ -1,0 +1,25 @@
+{
+  "name": "loan-quote-system",
+  "version": "1.0.0",
+  "description": "Sistema de cotización de préstamos hipotecarios - Microservicios",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "migrate": "cd utils && npm run migrate",
+    "test": "echo 'Ejecutar npm test en cada servicio individualmente'",
+    "docs": "echo 'Ver documentación en carpeta docs/'"
+  },
+  "keywords": [
+    "microservices",
+    "loan",
+    "mortgage",
+    "quotes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
+
+

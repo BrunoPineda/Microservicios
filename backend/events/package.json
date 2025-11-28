@@ -1,0 +1,12 @@
+{
+  "name": "events-shared",
+  "version": "1.0.0",
+  "description": "Eventos compartidos entre microservicios",
+  "main": "index.js",
+  "dependencies": {},
+  "keywords": ["events", "shared"],
+  "author": "",
+  "license": "MIT"
+}
+
+

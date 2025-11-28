@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # API Gateway
+  api-gateway:
+    build:
+      context: ../backend/api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - CLIENTS_SERVICE_URL=http://clients:3001
+      - QUOTES_SERVICE_URL=http://quotes:3002
+      - RISK_ENGINE_SERVICE_URL=http://risk-engine:3003
+      - PRICING_SERVICE_URL=http://pricing:3004
+      - NOTIFICATIONS_SERVICE_URL=http://notifications:3005
+    depends_on:
+      - clients
+      - quotes
+      - risk-engine
+      - pricing
+      - notifications
+
+  # Clients Service
+  clients:
+    build:
+      context: ../backend/clients
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DATABASE_URL=postgresql://neondb_owner:npg_d7l5kaoKjeRi@ep-dark-mode-ahwi3g2t-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+
+  # Quotes Service
+  quotes:
+    build:
+      context: ../backend/quotes
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - RISK_ENGINE_SERVICE_URL=http://risk-engine:3003
+      - PRICING_SERVICE_URL=http://pricing:3004
+      - DATABASE_URL=postgresql://neondb_owner:npg_d7l5kaoKjeRi@ep-dark-mode-ahwi3g2t-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+
+  # Risk Engine Service
+  risk-engine:
+    build:
+      context: ../backend/risk-engine
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - CLIENTS_SERVICE_URL=http://clients:3001
+      - DATABASE_URL=postgresql://neondb_owner:npg_d7l5kaoKjeRi@ep-dark-mode-ahwi3g2t-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+
+  # Pricing Service
+  pricing:
+    build:
+      context: ../backend/pricing
+      dockerfile: Dockerfile
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+
+  # Notifications Service
+  notifications:
+    build:
+      context: ../backend/notifications
+      dockerfile: Dockerfile
+    ports:
+      - "3005:3005"
+    environment:
+      - PORT=3005
+      - DATABASE_URL=postgresql://neondb_owner:npg_d7l5kaoKjeRi@ep-dark-mode-ahwi3g2t-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+
+
